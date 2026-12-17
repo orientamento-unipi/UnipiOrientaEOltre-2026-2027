@@ -63,8 +63,17 @@
         window.Dom.setOk(fieldCf, 'Codice Fiscale formalmente valido.');
         document.getElementById('group-nomecognome').hidden = false;
       } else {
-        window.Dom.setError(fieldCf, result.message);
+        // Non blocca: avvisa (con conto alla rovescia) e lascia proseguire
+        window.Dom.setWarning(fieldCf, result.message + ' Controlla il Codice Fiscale.');
         highlightErrorSegment(result.errorIndex);
+        document.getElementById('group-nomecognome').hidden = false;
+        if (window.Modal) {
+          window.Modal.show(
+            "Codice Fiscale da ricontrollare",
+            "Il Codice Fiscale inserito non sembra corretto (" + result.message.replace(/\.$/, '') + "). Ti invitiamo a correggerli. Se preferisci, potrai modificarli anche nella pagina successiva.",
+            { closeText: "OK, continuo", countdown: 5 }
+          );
+        }
       }
     };
 

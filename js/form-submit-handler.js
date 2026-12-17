@@ -45,37 +45,25 @@
         return;
       }
       
-      const errorFields = document.querySelectorAll('.field--error');
-      const errorFieldIds = new Set(Array.from(errorFields).map(f => f.id));
-      const isGeoResError = errorFieldIds.has('field-prov-res');
-      const isGeoScuolaError = errorFieldIds.has('field-prov-scuola');
-      const isOnlyGeoError = errorFieldIds.size > 0 && errorFieldIds.size === (isGeoResError ? 1 : 0) + (isGeoScuolaError ? 1 : 0);
-
-      if (isOnlyGeoError && !userAcknowledgedGeoWarning) {
+      // Dati da ricontrollare: NON blocca. Avvisa con conto alla rovescia (5..1),
+      // poi la persona può correggere oppure continuare.
+      const problemFields = document.querySelectorAll('.field--error, .field--warning');
+      if (problemFields.length > 0 && !userAcknowledgedGeoWarning) {
         window.Modal.show(
-          "Verifica Coerenza Dati",
-          "La provincia di residenza non coincide con quella della scuola. Per sicurezza, il pulsante di iscrizione verrà riattivato tra 8 secondi per darti il tempo di ricontrollare.",
-          { closeText: "OK, ho capito" }
+          "Prima di continuare",
+          "Alcuni dati (evidenziati nel modulo) sembrano da ricontrollare. Ti invitiamo a correggerli. Se preferisci, potrai modificarli anche nella pagina successiva.",
+          {
+            showProceed: true,
+            proceedText: "Continua comunque",
+            closeText: "Correggo ora",
+            countdown: 5,
+            onProceed: () => {
+              userAcknowledgedGeoWarning = true;
+              submitBtn.click();
+            }
+          }
         );
-        submitBtn.disabled = true;
-        submitBtn.style.opacity = '0.6';
-        submitBtn.dataset.disabledForCooldown = 'true';
-        setTimeout(() => {
-          submitBtn.disabled = false;
-          submitBtn.style.opacity = '1';
-          delete submitBtn.dataset.disabledForCooldown;
-          userAcknowledgedGeoWarning = true;
-        }, 8000);
         return;
-      }
-      
-      if (errorFields.length > 0 && !isOnlyGeoError) {
-        window.Modal.show(
-          "Attenzione",
-          "Ci sono ancora dei campi con errori o non validi. Correggili prima di procedere.",
-          { closeText: "OK, correggo" }
-        );
-        return; 
       }
       
       try {

@@ -112,8 +112,9 @@
         });
         window.Modal.show(
           "Dati anagrafici da ricontrollare",
-          risultato.message.replace(/\*\*/g, '') + " Se sono corretti, puoi continuare a compilare.",
-          { closeText: "OK, continuo" }
+          risultato.message.replace(/\*\*/g, '').replace(' Per favore, ricontrolla.', '') +
+            " Ti invitiamo a correggerli. Se preferisci, potrai modificarli anche nella pagina successiva." ,
+          { closeText: "OK, continuo", countdown: 5 }
         );
       }
     }
