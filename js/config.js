@@ -21,6 +21,8 @@ window.CONFIG = {
     'luogoNascita':        'rb527c860b1ac40e49cb1f47ff445f7a1',
     'provinciaNascita':    'r5e1291dc99fd48c89ed84e62211e710e',
     'comuneResidenza':     'ra7cfa7978bca4554a1f968398e95f0bd',
+    'provinciaScuola':    'r8cb1734e89e74a01b3c32fc823fcbb9f', // Provincia della scuola
+    'comuneScuola':       'r62deac5346934dfd92115304ec0e7abd', // Città della scuola
     'istitutoScuola':      'r9078f18f64344fcba71563775e1112df',
     'plessoScuola':        'ra627e1563e8a4682a789cf293aa15730',
     'emailPrimaria':       'rb69279519d15488c9f03ac66bad36037',
