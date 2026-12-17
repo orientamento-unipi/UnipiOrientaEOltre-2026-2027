@@ -64,6 +64,16 @@
 }
 .field--error .hint { color: var(--error); }
 
+/* ⚠️ STATO DI AVVISO: dato da ricontrollare, ma l'invio resta possibile */
+.field--warning .input,
+.field--warning .select {
+  border-color: var(--warn);
+  background-color: #fffbeb;
+  box-shadow: 0 0 0 3px rgba(234,179,8,.15);
+}
+.field--warning .hint { color: #a16207; font-weight: 500; }
+.field--warning .cf-segment { border-color: var(--warn); }
+
 
 /*
  * ✅ NUOVA REGOLA MANCANTE PER IL CODICE FISCALE

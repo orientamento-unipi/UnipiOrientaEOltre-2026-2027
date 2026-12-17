@@ -7,7 +7,7 @@
     return console.error("ERRORE CRITICO: Dipendenze mancanti per AdvancedValidator.");
   }
   
-  const { qs, show, hide, setOk, setError, clearError } = window.Dom;
+  const { qs, show, hide, setOk, setError, setWarning, clearError } = window.Dom;
   let isInitialized = false;
 
   const ANAGRAFICA_FIELD_IDS = [
@@ -61,12 +61,13 @@
   }
 
   function runCfValidation() {
-    clearAllErrors();
     const state = validationStates.cf;
+    // Avviso già mostrato per questi dati: non ripeterlo, lascia proseguire
     if (state.isOverridden) {
       unblockScuolaSection();
       return;
     }
+    clearAllErrors();
 
     const userData = {
       nome: document.getElementById('nome').value,
@@ -99,43 +100,21 @@
       });
       unblockScuolaSection();
     } else {
+      // Dati non coerenti: AVVISA ma lascia continuare subito (nessun blocco, nessuna attesa)
       const risultato = analizzaDiscrepanzaCF(userData, cfInserito);
-      const popupTitle = "Dati Anagrafici Incoerenti";
-      
-      blockScuolaSection();
+      state.isOverridden = true;
+      unblockScuolaSection();
 
       if (risultato && risultato.hasError) {
         risultato.fields.forEach(fieldId => {
-            const field = qs(`#${fieldId}`);
-            if(field) setError(field, 'Dato non coerente con il Codice Fiscale');
+          const field = qs(`#${fieldId}`);
+          if (field) setWarning(field, 'Controlla: non sembra coerente con il Codice Fiscale');
         });
-
-        if (state.warningState >= 1) {
-          window.Modal.show(
-            popupTitle,
-            "I dati inseriti risultano ancora incoerenti. Se ritieni che siano corretti, puoi procedere comunque.",
-            { 
-              showProceed: true,
-              showClose: false,
-              onProceed: () => { 
-                state.isOverridden = true; 
-                unblockScuolaSection(); 
-                clearAllErrors();
-                ANAGRAFICA_FIELD_IDS.forEach(id => setOk(qs(`#${id}`), 'Dato accettato'));
-              }
-            }
-          );
-        } else {
-          window.Modal.show(
-            popupTitle,
-            risultato.message + " La sezione successiva verrà sbloccata a breve per darti il tempo di ricontrollare i dati."
-          );
-          state.warningState = 1;
-          clearTimeout(state.timer);
-          state.timer = setTimeout(() => {
-            unblockScuolaSection();
-          }, 8000);
-        }
+        window.Modal.show(
+          "Dati anagrafici da ricontrollare",
+          risultato.message.replace(/\*\*/g, '') + " Se sono corretti, puoi continuare a compilare.",
+          { closeText: "OK, continuo" }
+        );
       }
     }
   }
@@ -156,8 +135,8 @@
       setOk(fieldResidenza, 'Province coerenti');
       setOk(fieldScuola, '');
     } else {
-      setError(fieldResidenza, 'Provincia diversa da quella della scuola');
-      setError(fieldScuola, '');
+      setWarning(fieldResidenza, 'Provincia diversa da quella della scuola');
+      setWarning(fieldScuola, '');
       
       window.Modal.show(
         "Verifica Dati", 
