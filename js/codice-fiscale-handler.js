@@ -70,7 +70,7 @@
         if (window.Modal) {
           window.Modal.show(
             "Codice Fiscale da ricontrollare",
-            "Il Codice Fiscale inserito non sembra corretto (" + result.message.replace(/\.$/, '') + "). Ti invitiamo a correggerli. Se preferisci, potrai modificarli anche nella pagina successiva.",
+            "Il Codice Fiscale inserito non sembra corretto (" + result.message.replace(/\.$/, '') + "). Ti invitiamo a correggerlo. Se preferisci, potrai modificarlo anche nella pagina successiva.",
             { closeText: "OK, continuo", countdown: 5 }
           );
         }
